@@ -1,0 +1,105 @@
+<main class="min-h-screen bg-surface px-4 py-6 text-ink sm:px-6">
+  <section class="mx-auto max-w-5xl space-y-6">
+    <header class="rounded-lg border border-slate-200 bg-white p-5">
+      <div class="flex items-center gap-3">
+        <span class="grid size-11 place-items-center rounded-lg bg-primary text-white">
+          <lucide-icon name="graduation-cap" [size]="24" />
+        </span>
+        <div>
+          <h1 class="text-xl font-semibold">Student System</h1>
+          <p class="text-sm text-muted">Pruebas locales conectadas al backend</p>
+        </div>
+      </div>
+    </header>
+
+    @if (errorMessage) {
+      <p class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        {{ errorMessage }}
+      </p>
+    }
+
+    <section class="grid gap-4 sm:grid-cols-3">
+      <article class="rounded-lg border border-slate-200 bg-white p-5">
+        <p class="text-sm text-muted">Estudiantes</p>
+        <p class="mt-2 text-3xl font-semibold">{{ students.length }}</p>
+      </article>
+      <article class="rounded-lg border border-slate-200 bg-white p-5">
+        <p class="text-sm text-muted">Registrados</p>
+        <p class="mt-2 text-3xl font-semibold text-teal-600">{{ registeredCount }}</p>
+      </article>
+      <article class="rounded-lg border border-slate-200 bg-white p-5">
+        <p class="text-sm text-muted">Pre-registros</p>
+        <p class="mt-2 text-3xl font-semibold text-amber-600">{{ pendingCount }}</p>
+      </article>
+    </section>
+
+    <section class="grid gap-6 lg:grid-cols-[340px_1fr]">
+      <form
+        class="rounded-lg border border-slate-200 bg-white p-5"
+        (ngSubmit)="preRegisterStudent()"
+        #studentForm="ngForm"
+      >
+        <div class="mb-5">
+          <h2 class="text-base font-semibold">Pre-registrar estudiante</h2>
+          <p class="mt-1 text-sm text-muted">
+            Este formulario llama a POST /api/students/pre-register.
+          </p>
+        </div>
+
+        <label class="mb-5 block">
+          <span class="mb-1 block text-sm font-medium">Correo</span>
+          <input
+            name="email"
+            [(ngModel)]="email"
+            required
+            type="email"
+            class="h-10 w-full rounded-md border border-slate-200 px-3 text-sm outline-none focus:border-primary"
+            placeholder="correo@colegio.edu"
+          />
+        </label>
+
+        <button
+          type="submit"
+          [disabled]="studentForm.invalid || isSaving"
+          class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-accent px-4 text-sm font-semibold text-white transition hover:bg-teal-600 disabled:cursor-not-allowed disabled:bg-slate-300"
+        >
+          <lucide-icon name="plus" [size]="18" />
+          {{ isSaving ? 'Guardando...' : 'Guardar pre-registro' }}
+        </button>
+      </form>
+
+      <section class="overflow-hidden rounded-lg border border-slate-200 bg-white">
+        <div class="border-b border-slate-200 p-5">
+          <h2 class="text-base font-semibold">Estudiantes del backend</h2>
+          <p class="mt-1 text-sm text-muted">Esta lista llama a GET /api/students.</p>
+        </div>
+
+        @if (isLoading) {
+          <p class="p-5 text-sm text-muted">Cargando estudiantes...</p>
+        } @else if (students.length === 0) {
+          <p class="p-5 text-sm text-muted">No hay estudiantes registrados todavia.</p>
+        } @else {
+          <div class="divide-y divide-slate-100">
+            @for (student of students; track student.id) {
+              <article class="grid gap-3 p-5 sm:grid-cols-[1fr_130px] sm:items-center">
+                <div>
+                  <p class="font-semibold">{{ getFullName(student) }}</p>
+                  <p class="mt-1 text-sm text-muted">{{ student.email }}</p>
+                </div>
+                <span
+                  class="w-fit rounded-md px-2 py-1 text-xs font-semibold"
+                  [class.bg-teal-50]="student.isRegistered"
+                  [class.text-teal-700]="student.isRegistered"
+                  [class.bg-amber-50]="!student.isRegistered"
+                  [class.text-amber-700]="!student.isRegistered"
+                >
+                  {{ student.isRegistered ? 'Registrado' : 'Pre-registro' }}
+                </span>
+              </article>
+            }
+          </div>
+        }
+      </section>
+    </section>
+  </section>
+</main>

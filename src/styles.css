@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --color-ink: #172033;
+  --color-muted: #637083;
+  --color-surface: #f7f9fb;
+  --color-primary: #2563eb;
+  --color-accent: #14b8a6;
+}
+
+html {
+  min-height: 100%;
+  background: #f7f9fb;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  color: #172033;
+  font-family: var(--font-sans);
+}
+
+button,
+a,
+input,
+select {
+  font: inherit;
+}
